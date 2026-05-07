@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Alert } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { saveUser } from './database';
 
 export default function Register({ onNavigateToLogin }) {
   const [name, setName] = useState('');
@@ -20,8 +20,9 @@ export default function Register({ onNavigateToLogin }) {
     try {
       // Tạo object user đơn giản
       const newUser = { name, email, password };
-      // Lưu vào bộ nhớ máy
-      await AsyncStorage.setItem(email, JSON.stringify(newUser));
+      
+      // Lưu vào bộ nhớ máy (runtime)
+      saveUser(newUser);
       
       Alert.alert("Xong!", "Đăng ký thành công", [
         { text: "OK", onPress: onNavigateToLogin }

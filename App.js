@@ -14,6 +14,10 @@ export default function App() {
     if (data) setCurrentUser(data);
   };
 
+  const handleUpdateUser = (updatedUser) => {
+    setCurrentUser(updatedUser);
+  };
+
   const renderScreen = () => {
     switch (currentScreen) {
       case 'register':
@@ -26,7 +30,7 @@ export default function App() {
       case 'home':
         return <Home user={currentUser} onNavigateToProfile={() => navigateTo('profile')} />;
       case 'profile':
-        return <Profile user={currentUser} onBack={() => navigateTo('home')} />;
+        return <Profile user={currentUser} onBack={() => navigateTo('home')} onUpdateUser={handleUpdateUser} />;
       default:
         return <Login onNavigateToRegister={() => navigateTo('register')} onLoginSuccess={(user) => navigateTo('home', user)} />;
     }

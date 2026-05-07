@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Alert } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getUser } from './database';
 
 export default function Login({ onNavigateToRegister, onLoginSuccess }) {
   const [email, setEmail] = useState('');
@@ -12,9 +12,8 @@ export default function Login({ onNavigateToRegister, onLoginSuccess }) {
     }
 
     try {
-      // Lấy dữ liệu từ AsyncStorage dựa theo email
-      const data = await AsyncStorage.getItem(email);
-      const user = data ? JSON.parse(data) : null;
+      // Lấy dữ liệu từ database cục bộ
+      const user = getUser(email);
 
       if (user && user.password === pass) {
         onLoginSuccess(user); // Đăng nhập đúng thì vào Home
